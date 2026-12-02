@@ -93,6 +93,9 @@
 .card p+p{margin-top:10px}
 .cards.pj{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card.wide{grid-column:1/-1}.card.wide p{max-width:66ch}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0}.shots+.shots{margin-top:18px}
+.shots img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--rule)}
+.shots figcaption{grid-column:1/-1;font-size:14px;color:var(--muted)}
 .flow{display:grid;grid-template-columns:minmax(0,1.59fr) minmax(0,1.9fr) minmax(0,.8fr);gap:18px;margin-top:24px;align-items:start}
 .flow figure{margin:0;min-width:0}
 .flow img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--rule)}
@@ -255,7 +258,7 @@ div.card:hover{transform:none;box-shadow:var(--edge),0 18px 40px -26px var(--sh)
 .tw{overflow-x:auto}
 
 @container (max-width:720px){
-  .hero .grid,.cards,.cards.pj,.flow,.art,.row,.post,.pair,.pair.even,.ph.split .in{grid-template-columns:minmax(0,1fr)}
+  .hero .grid,.cards,.cards.pj,.flow,.art,.row,.post,.pair,.pair.even,.ph.split .in,.shots{grid-template-columns:minmax(0,1fr)}
   .grp .mono{margin-left:0;flex-basis:100%}
   .hero .grid{padding-top:8px}
   .me,.ph.split .me{order:-1;justify-self:start!important;width:170px;margin-left:-14px}
@@ -377,7 +380,7 @@ div.card:hover{transform:none;box-shadow:var(--edge),0 18px 40px -26px var(--sh)
         </div>
       </div>
       
-      <div class="card wide"><img class="lg dm" src="assets/logos/themed/amela-mark-dark.svg" width="26" height="26" alt=""><img class="lg lm" src="assets/logos/amela-mark.svg" width="26" height="26" alt=""><span class="mono">Amela Pharmacy · 2026</span><h3>AmelaStockPOS</h3><p>Amela Pharmacy’s Windows till app. It keeps working when the internet drops, then syncs sales to AmelaStock without counting one twice.</p></div>
+      <div class="card wide"><img class="lg dm" src="assets/logos/themed/amela-mark-dark.svg" width="26" height="26" alt=""><img class="lg lm" src="assets/logos/amela-mark.svg" width="26" height="26" alt=""><span class="mono">Amela Pharmacy · 2026</span><h3>AmelaStockPOS</h3><p>Amela Pharmacy’s Windows till app, built with WinUI 3 and .NET. It runs two screens: one for the cashier, and one facing the customer that shows each item as it’s added and the total to pay. Cashiers scan a barcode or search by name and see the product’s photo, price and stock. There’s a standard layout for a mouse and keyboard, a touch layout with bigger buttons and a number pad for cash, and a map of the shop floor for finding a product’s shelf.</p><p>Every sale is saved on the till before the receipt prints, so a printer problem doesn’t lose it. If the internet drops, the till keeps selling and sends the sales to AmelaStock once it’s back. Each sale carries its own ID, so sending it again never records it twice, and ERPNext still issues the official invoice. Returns and batch-tracked medicines wait until the till is online. It’s still in development and being tested on a touchscreen PC, not yet in the shop.</p><figure class="shots"><img loading="lazy" decoding="async" src="assets/pos/basket-cashier.webp" width="1200" height="675" alt="Cashier screen with four products in the basket and a total of ₦4,600"><img loading="lazy" decoding="async" src="assets/pos/basket-customer.webp" width="1200" height="675" alt="Customer screen listing the items with Total to pay ₦4,600"><figcaption>Building a basket. The cashier’s screen first, then what the customer sees on theirs.</figcaption></figure><figure class="shots"><img loading="lazy" decoding="async" src="assets/pos/cash-cashier.webp" width="1200" height="675" alt="Touch layout cash page with a number pad, ₦5,000 received and ₦400 change to give"><img loading="lazy" decoding="async" src="assets/pos/cash-customer.webp" width="1200" height="675" alt="Customer screen marked Paying, with the total to pay"><figcaption>Taking cash in the touch layout. The till works out the change, and the customer sees the total while they pay.</figcaption></figure></div>
     </div>
   </div>
 
