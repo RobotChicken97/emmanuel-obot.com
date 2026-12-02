@@ -168,8 +168,8 @@ a.row:hover h3{color:var(--leaf)}
   .fd>li:nth-child(n+2)::before{content:"↓";left:50%;right:auto;top:-28px;transform:translateX(-50%)}
   .fd ol{grid-template-columns:minmax(0,1fr);gap:8px}.fd ol li:nth-child(n){padding:8px 0 0;border-left:0;border-top:1px solid var(--rule)}}
 /* AGENTS.md size chart */
-.kb,.thumb{--s1:#3F8A4C;--s2:#D9507E;--s3:#4A8BE0}
-:root[data-mode="light"] .kb,:root[data-mode="light"] .thumb{--s1:#2E6B3A;--s2:#B5476B;--s3:#2F6DB5}
+.kb{--s1:#3F8A4C;--s2:#D9507E;--s3:#4A8BE0}
+:root[data-mode="light"] .kb{--s1:#2E6B3A;--s2:#B5476B;--s3:#2F6DB5}
 .kb-box{background:var(--panel);border-radius:12px;box-shadow:0 0 0 1px var(--rule);padding:16px 16px 8px}
 .kb-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;line-height:1.4;color:var(--ink);margin:0 0 4px 4px}
 .kb-legend i,.kb-tip i{display:inline-block;flex:none;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px}
@@ -203,9 +203,6 @@ a.row:hover h3{color:var(--leaf)}
 .post h3{font:600 clamp(24px,3.2cqi,36px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:10px 0 12px;text-wrap:balance}
 .post p{margin:0 0 20px;color:var(--muted)}
 .post+.post{margin-top:clamp(40px,6cqi,64px)}
-.post .thumb{border-radius:16px;aspect-ratio:3/2;width:100%;background:var(--panel);box-shadow:0 0 0 1px var(--rule);overflow:hidden}
-.thumb-svg{display:block;width:100%;height:100%}
-.fthumb rect{fill:var(--ground);stroke:var(--rule)}.fthumb .c{stroke:var(--leaf)}.fthumb text{fill:var(--ink);font:500 13px "Bricolage Grotesque",sans-serif}.fthumb path{fill:none;stroke:var(--leaf);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* About me and skills */
 .bio{max-width:62ch;font-size:18px;line-height:1.7}
@@ -278,11 +275,11 @@ div.card:hover{transform:none;box-shadow:var(--edge),0 18px 40px -26px var(--sh)
   </div></div>
   <div class="w sec" style="padding-bottom:0">
     <a class="post" href="../blog/first-thoughts-on-claude-projects/">
-      <div class="thumb"><svg class="thumb-svg fthumb" viewBox="0 0 300 200" aria-hidden="true"><rect x="14" y="45" width="76" height="34" rx="9"/><text x="52" y="66.5" text-anchor="middle">Project</text><rect x="112" y="45" width="76" height="34" rx="9"/><text x="150" y="66.5" text-anchor="middle">Coordinator</text><rect x="210" y="45" width="76" height="34" rx="9"/><text x="248" y="66.5" text-anchor="middle">Thread</text><rect class="c" x="210" y="121" width="76" height="34" rx="9"/><text x="248" y="142.5" text-anchor="middle">Classifier</text><rect x="112" y="121" width="76" height="34" rx="9"/><text x="150" y="142.5" text-anchor="middle">Prompt</text><rect x="14" y="121" width="76" height="34" rx="9"/><text x="52" y="142.5" text-anchor="middle">Waits</text><path d="M94,62L108,62M104,58.5L108,62L104,65.5M192,62L206,62M202,58.5L206,62L202,65.5M248,83L248,117M244.5,113L248,117L251.5,113M206,138L192,138M196,134.5L192,138L196,141.5M108,138L94,138M98,134.5L94,138L98,141.5"/></svg></div>
+      <img loading="lazy" decoding="async" src="../assets/posts/projects-cover.webp" width="1200" height="800" alt="A laptop at night with four small windows, each showing a raised hand, waiting around a glowing coral starburst">
       <div><span class="mono">18 November 2026 · 10 min read</span><h3>First Thoughts on Claude Projects: It Kept Stopping to Ask Me</h3><p>I moved two codebases onto Claude Projects hoping for agents that keep working while I sleep. Three days later I’d rebuilt my old setup inside it.</p><span class="tl">Read it →</span></div>
     </a>
     <a class="post" href="../blog/teams-bot-for-the-weekly-firefighter/">
-      <div class="thumb"><svg class="thumb-svg fthumb" viewBox="0 0 300 200" aria-hidden="true"><rect x="14" y="45" width="76" height="34" rx="9"/><text x="52" y="66.5" text-anchor="middle">Teams</text><rect x="112" y="45" width="76" height="34" rx="9"/><text x="150" y="66.5" text-anchor="middle">n8n</text><rect x="210" y="45" width="76" height="34" rx="9"/><text x="248" y="66.5" text-anchor="middle">E-Bot</text><rect class="c" x="210" y="121" width="76" height="34" rx="9"/><text x="248" y="142.5" text-anchor="middle">Codex</text><rect x="112" y="121" width="76" height="34" rx="9"/><text x="150" y="142.5" text-anchor="middle">Reply</text><rect x="14" y="121" width="76" height="34" rx="9"/><text x="52" y="142.5" text-anchor="middle">Firefighter</text><path d="M94,62L108,62M104,58.5L108,62L104,65.5M192,62L206,62M202,58.5L206,62L202,65.5M248,83L248,117M244.5,113L248,117L251.5,113M206,138L192,138M196,134.5L192,138L196,141.5M108,138L94,138M98,134.5L94,138L98,141.5"/></svg></div>
+      <img loading="lazy" decoding="async" src="../assets/posts/ebot-cover.webp" width="1200" height="800" alt="A red firefighter’s helmet beside a laptop, where a small robot turns chat questions into ticks">
       <div><span class="mono">14 November 2026 · 9 min read</span><h3>Our Team Had a Firefighter Every Week. I Built a Teams Bot to Help With the Read-Only Questions</h3><p>At my last job, my team looked after a lot of services, so we had a support channel in Microsoft Teams and one person watching it each week.</p><span class="tl">Read it →</span></div>
     </a>
     <a class="post" href="../blog/automating-our-pharmacy-blog/">
@@ -290,7 +287,7 @@ div.card:hover{transform:none;box-shadow:var(--edge),0 18px 40px -26px var(--sh)
       <div><span class="mono">14 November 2026 · 12 min read</span><h3>I Automated Our Pharmacy’s Blog and Health Awareness Posts. The Captions Kept Going Wrong</h3><p>In January, I wrote a script that would write a new article for our pharmacy’s blog every three days.</p><span class="tl">Read it →</span></div>
     </a>
     <a class="post" href="../blog/taking-out-the-agent-rules/">
-      <div class="thumb"><svg class="thumb-svg" viewBox="0 0 300 200" aria-hidden="true"><line class="kb-grid" x1="18" x2="282" y1="182.0" y2="182.0"/><line class="kb-grid" x1="18" x2="282" y1="130.8" y2="130.8"/><line class="kb-grid" x1="18" x2="282" y1="79.5" y2="79.5"/><line class="kb-grid" x1="18" x2="282" y1="28.2" y2="28.2"/><path class="kb-line" d="M28.6,167.7H69.4V158.4H77.8V154.3H91.4V149.7H92.1V147.2H92.1V145.1H92.9V141.0H94.4V138.4H94.4V130.8H94.4V128.2H94.4V128.2H94.4V125.1H95.2V123.6H99.7V119.5H100.5V116.9H100.5V114.9H100.5V111.8H101.2V109.2H104.2V96.9H106.5V92.8H106.5V159.5H115.6V148.2H115.6V147.2H115.6V145.6H116.3V144.1H116.3V143.1H117.1V136.9H117.9V134.3H117.9V131.3H127.7V128.7H130.7V119.5H130.7V119.0H131.5V116.9H132.2V115.4H136.8V114.4H137.5V110.2H138.3V132.8H139.8V131.8H146.6V130.8H147.4V128.2H151.1V124.1H151.9V114.4H151.9V112.3H151.9V111.3H154.9V105.1H155.7V102.6H155.7V101.0H155.7V100.0H157.9V96.4H161.0V130.2H164.0V122.5H179.9V121.0H189.7V145.1H204.1V135.9H204.1V131.3H205.6V131.3H207.1V131.3H216.9V121.0H246.4V123.6H264.6V150.7H264.6V150.7H264.6V150.7H265.4V150.7H266.9V150.7H270.7V150.7H282.0" stroke="var(--s1)"/><path class="kb-line" d="M139.8,169.2H139.8V166.6H139.8V161.5H140.5V160.5H140.5V157.9H141.3V157.4H146.6V151.2H147.4V148.7H148.9V135.4H148.9V133.8H149.6V131.3H151.1V124.6H151.9V111.8H151.9V108.2H151.9V105.6H151.9V104.1H153.4V89.2H154.9V83.6H155.7V81.5H155.7V79.5H157.9V72.8H159.5V64.1H189.7V139.5H201.1V135.9H204.1V130.8H246.4V120.5H264.6V145.1H264.6V140.5H265.4V140.5H265.4V137.4H266.1V136.4H266.1V134.3H266.9V123.1H270.7V122.5H279.7V122.0H282.0" stroke="var(--s2)"/><path class="kb-line" d="M156.4,80.5H156.4V76.9H156.4V73.9H157.2V67.7H157.2V66.2H157.2V65.7H157.2V61.0H157.2V55.9H158.7V51.3H159.5V31.3H164.8V30.3H189.0V61.0H189.0V58.5H189.0V55.4H189.7V55.4H189.7V51.8H189.7V149.7H192.7V147.7H194.3V146.6H201.1V150.2H204.1V145.6H220.7V146.6H220.7V140.5H222.2V139.5H223.8V139.5H224.5V136.9H224.5V135.9H227.5V135.4H233.6V129.7H242.7V129.7H260.8V143.1H282.0" stroke="var(--s3)"/></svg></div>
+      <img loading="lazy" decoding="async" src="../assets/posts/harness-cover.webp" width="1200" height="800" alt="A long scroll of rules cut short with scissors, while a small robot holds up one tidy card">
       <div><span class="mono">14 November 2026 · 12 min read</span><h3>I Kept Adding Rules for My Coding Agents. Then I Had to Take Most of Them Out</h3><p>Last December, when I started building our pharmacy’s stock system on ERPNext, the first instructions I gave the coding agent fitted in about 3 KB.</p><span class="tl">Read it →</span></div>
     </a>
     <a class="post" href="../blog/11000-messy-inventory-rows/">
