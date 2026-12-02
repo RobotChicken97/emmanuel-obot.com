@@ -168,8 +168,8 @@ a.row:hover h3{color:var(--leaf)}
   .fd>li:nth-child(n+2)::before{content:"↓";left:50%;right:auto;top:-28px;transform:translateX(-50%)}
   .fd ol{grid-template-columns:minmax(0,1fr);gap:8px}.fd ol li:nth-child(n){padding:8px 0 0;border-left:0;border-top:1px solid var(--rule)}}
 /* AGENTS.md size chart */
-.kb{--s1:#3F8A4C;--s2:#D9507E;--s3:#4A8BE0}
-:root[data-mode="light"] .kb{--s1:#2E6B3A;--s2:#B5476B;--s3:#2F6DB5}
+.kb,.thumb{--s1:#3F8A4C;--s2:#D9507E;--s3:#4A8BE0}
+:root[data-mode="light"] .kb,:root[data-mode="light"] .thumb{--s1:#2E6B3A;--s2:#B5476B;--s3:#2F6DB5}
 .kb-box{background:var(--panel);border-radius:12px;box-shadow:0 0 0 1px var(--rule);padding:16px 16px 8px}
 .kb-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;line-height:1.4;color:var(--ink);margin:0 0 4px 4px}
 .kb-legend i,.kb-tip i{display:inline-block;flex:none;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px}
@@ -203,6 +203,9 @@ a.row:hover h3{color:var(--leaf)}
 .post h3{font:600 clamp(24px,3.2cqi,36px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:10px 0 12px;text-wrap:balance}
 .post p{margin:0 0 20px;color:var(--muted)}
 .post+.post{margin-top:clamp(40px,6cqi,64px)}
+.post .thumb{border-radius:16px;aspect-ratio:3/2;width:100%;background:var(--panel);box-shadow:0 0 0 1px var(--rule);overflow:hidden}
+.thumb-svg{display:block;width:100%;height:100%}
+.fthumb rect{fill:var(--ground);stroke:var(--rule)}.fthumb .c{stroke:var(--leaf)}.fthumb text{fill:var(--ink);font:500 13px "Bricolage Grotesque",sans-serif}.fthumb path{fill:none;stroke:var(--leaf);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* About me and skills */
 .bio{max-width:62ch;font-size:18px;line-height:1.7}
