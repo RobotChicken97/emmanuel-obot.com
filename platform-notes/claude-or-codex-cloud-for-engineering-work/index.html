@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en-GB" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(r){try{if(localStorage.getItem('eo-mode')==='dark'){r.removeAttribute('data-mode');return}}catch(e){}r.setAttribute('data-mode','light')})(document.documentElement)</script>
+<title>Is Claude or Codex Cloud Really Feasible for Actual Engineering Work? · Emmanuel Obot</title>
+<meta name="description" content="My local machine ran out of room halfway through an ERPNext upgrade. Six months after giving up on cloud coding agents, I tried them again.">
+<link rel="canonical" href="https://emmanuel-obot.com/platform-notes/claude-or-codex-cloud-for-engineering-work/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Platform Notes">
+<meta property="og:title" content="Is Claude or Codex Cloud Really Feasible for Actual Engineering Work? · Emmanuel Obot">
+<meta property="og:description" content="My local machine ran out of room halfway through an ERPNext upgrade. Six months after giving up on cloud coding agents, I tried them again.">
+<meta property="og:url" content="https://emmanuel-obot.com/platform-notes/claude-or-codex-cloud-for-engineering-work/">
+<meta property="og:image" content="https://emmanuel-obot.com/assets/og.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0E1912">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<meta property="article:published_time" content="2026-12-06">
+<style>*{box-sizing:border-box}html{background:#09110C;scroll-padding-top:12px}body{margin:0;background:#0E1912;color-scheme:dark}[hidden]{display:none!important}:focus-visible{outline:2px solid #B9D3B0;outline-offset:3px}.nav :focus-visible,.hero :focus-visible,.ph :focus-visible,.foot :focus-visible,.art :focus-visible{outline-color:#F0CFD8}.skip{position:absolute;left:12px;top:-60px;z-index:9;background:#fff;color:#14261B;padding:10px 14px;border-radius:10px;font:600 15px/1 "Bricolage Grotesque",system-ui,sans-serif}.skip:focus{top:12px}.site{min-height:100vh;display:flex;flex-direction:column}.site>main{flex:1}html[data-mode=light]{background:#14261B}html[data-mode=light] body{background:#F3F6F0;color-scheme:light}html[data-mode=light] :focus-visible{outline-color:#2E4A2C}
+/* ---------- The site: light by default (data-mode="light" on <html>), dark when the visitor picks it ---------- */
+.site{--ground:#0E1912;--panel:#15241A;--forest:#14261B;--deep:#09110C;--ink:#E9EFE6;--leaf:#B9D3B0;--mint:#F3F6F0;--muted:#A2B3A6;--rule:#2A3F31;--blush:#F0CFD8;--white:#FFFFFF;
+  --edge:inset 0 0 0 1px var(--rule);--edge-hi:inset 0 0 0 1px rgba(185,211,176,.35);--line-edge:rgba(233,239,230,.45);--art-edge:var(--rule);--sh:rgba(0,0,0,.6);--sh-hi:rgba(0,0,0,.7);
+  color-scheme:dark;container-type:inline-size;overflow:hidden;background:var(--ground);color:var(--ink);font:400 16px/1.65 "Bricolage Grotesque",system-ui,sans-serif}
+:root[data-mode="light"] .site{--ground:#F3F6F0;--panel:#FFFFFF;--deep:#14261B;--ink:#14261B;--leaf:#2E4A2C;--muted:#5C6B60;--rule:#DCE3D9;color-scheme:light;
+  --edge:0 1px 0 var(--rule);--edge-hi:0 1px 0 var(--rule);--line-edge:var(--forest);--art-edge:transparent;--sh:rgba(20,38,27,.35);--sh-hi:rgba(20,38,27,.45)}
+/* Logos: each has a light-mode file and a dark-mode file; only the one for the current mode shows */
+.site .lm{display:none}:root[data-mode="light"] .site .lm{display:block}:root[data-mode="light"] .site .dm{display:none}
+/* Light/dark switch in the nav (it sits on the dark header in both modes) */
+.mode{display:inline-grid;place-items:center;width:36px;height:36px;margin:-8px 0;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.85);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.mode:hover{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+/* The icon shows the mode a click switches to: a sun in dark mode, a moon in light mode */
+.mode svg{width:18px;height:18px;display:block}.mode .moon{display:none}:root[data-mode="light"] .mode .moon{display:block}:root[data-mode="light"] .mode .sun{display:none}
+.site a{text-decoration:none;color:inherit}
+.site .w{max-width:1200px;margin:0 auto;padding-inline:clamp(20px,5cqi,72px)}
+.site img{display:block;max-width:100%;height:auto}
+.mono{font:12.5px/1.5 "IBM Plex Mono",monospace;color:var(--muted)}
+
+/* Nav, shared */
+.nav{position:relative;z-index:3}
+.nav .w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:24px}
+.logo{font:600 18px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;color:#fff}
+.nl{display:flex;align-items:center;gap:clamp(14px,3cqi,30px);font-size:15px}
+.nl a{color:rgba(255,255,255,.78)}.nl a:hover,.nl a.on{color:#fff}
+.nl a.on{box-shadow:0 2px 0 var(--blush)}
+
+/* Home hero with depth */
+.hero{position:relative;overflow:hidden;color:var(--white);background:var(--forest)}
+.hero .bg{position:absolute;inset:-6%;background:url(../../assets/bg-foliage.jpg) center/cover;transition:transform .4s cubic-bezier(.2,.7,.2,1);transform:translate3d(calc(var(--px,0)*-12px),calc(var(--py,0)*-8px),0) scale(1.06)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,24,14,.62) 0%,rgba(10,24,14,.38) 45%,rgba(10,24,14,.08) 75%,rgba(10,24,14,.18)),linear-gradient(180deg,transparent 60%,rgba(10,24,14,.35))}
+.hero .grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4cqi,56px);align-items:center;padding-block:clamp(28px,5cqi,64px) clamp(56px,8cqi,104px)}
+.hero .txt{transition:transform .4s cubic-bezier(.2,.7,.2,1);transform:translate3d(calc(var(--px,0)*10px),calc(var(--py,0)*6px),0)}
+.hero h1{font:400 clamp(44px,7cqi,88px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:0 0 22px}
+.lead{font-size:clamp(17px,1.9cqi,20px);line-height:1.6;color:rgba(255,255,255,.88);max-width:44ch;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+
+/* Buttons */
+.btn{display:inline-block;background:#fff;color:var(--forest)!important;padding:13px 20px;border-radius:12px;font-weight:600;line-height:1.2}
+.btn.ghost{background:transparent;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.btn.dark{background:var(--leaf);color:var(--ground)!important}
+.btn.line{background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line-edge)}
+.tl{font-weight:600;color:var(--leaf)!important}
+.tl:hover{text-decoration:underline!important;text-underline-offset:3px}
+
+/* The portrait: the original photo, never enlarged, faded into the green */
+.me{justify-self:center;width:clamp(200px,24cqi,300px);margin:0;transition:transform .4s cubic-bezier(.2,.7,.2,1);transform:translate3d(calc(var(--px,0)*-6px),calc(var(--py,0)*-4px),0)}
+.me img{width:100%;aspect-ratio:1;-webkit-mask-image:radial-gradient(ellipse 46% 47% at 54% 48%,#000 46%,rgba(0,0,0,.7) 70%,transparent 100%);mask-image:radial-gradient(ellipse 46% 47% at 54% 48%,#000 46%,rgba(0,0,0,.7) 70%,transparent 100%)}
+
+/* Inner page header: same leaves, darker and still */
+.ph{position:relative;overflow:hidden;color:#fff;background:var(--forest)}
+.ph::before{content:"";position:absolute;inset:0;background:url(../../assets/bg-foliage.jpg) center 35%/cover;opacity:.55}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,24,14,.75),rgba(10,24,14,.35) 70%,rgba(10,24,14,.2))}
+.ph .in{position:relative;z-index:2;padding-block:clamp(20px,4cqi,48px) clamp(44px,7cqi,84px)}
+.ph .mono{color:var(--blush)}
+.ph h1{font:400 clamp(40px,6cqi,72px)/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+.ph .lead{max-width:52ch}
+.ph.split .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(24px,4cqi,56px);align-items:center}
+.ph.split .me{width:clamp(180px,20cqi,260px);transform:none}
+
+/* Sections */
+.sec{padding-block:clamp(48px,8cqi,96px)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin-bottom:28px}
+.site h2{font:600 clamp(28px,4cqi,44px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+
+/* Cards (home only) */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4cqi,24px)}
+.card{display:block;background:var(--panel);border-radius:20px;padding:clamp(20px,3cqi,30px);box-shadow:var(--edge),0 18px 40px -26px var(--sh);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--edge-hi),0 28px 50px -26px var(--sh-hi)}
+.card h3{font:600 clamp(20px,2.3cqi,24px)/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:14px 0 10px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card p+p{margin-top:10px}
+.cards.pj{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card.wide{grid-column:1/-1}.card.wide p{max-width:66ch}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0}.shots+.shots{margin-top:18px}
+.shots img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--rule)}
+.shots figcaption{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:minmax(0,1.59fr) minmax(0,1.9fr) minmax(0,.8fr);gap:18px;margin-top:24px;align-items:start}
+.flow figure{margin:0;min-width:0}
+.flow img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--rule)}
+.flow figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--muted)}
+.flow figcaption .mono{display:block;margin-bottom:2px;color:var(--leaf)}
+.flow figcaption a{color:var(--leaf);text-decoration:underline;text-underline-offset:3px}
+.flow.ik{grid-template-columns:minmax(0,1.11fr) minmax(0,2.45fr) minmax(0,1.53fr)}
+@container (max-width:720px){.flow figure:last-child img{max-width:320px}.flow.ik figure:last-child img{max-width:none}}
+
+/* Featured post panel (home) */
+.art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:24px;overflow:hidden;background:var(--forest);color:#fff;box-shadow:inset 0 0 0 1px var(--art-edge)}
+.art .t{padding:clamp(24px,5cqi,56px)}
+.art .mono{color:var(--blush)}
+.art h3{font:600 clamp(26px,3.4cqi,40px)/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:14px 0 16px;text-wrap:balance}
+.art p{color:rgba(255,255,255,.75);margin:0 0 24px}
+.art .v{position:relative;min-height:260px;background:url(../../assets/bg-foliage.jpg) center/cover}
+.art .v div{position:absolute;inset:auto 24px 24px 24px;background:rgba(20,38,27,.84);border-radius:14px;padding:16px 18px}
+.art .v strong{display:block;font:700 clamp(40px,6cqi,64px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.art .v span{font-size:14px;color:rgba(255,255,255,.78)}
+
+/* Rows: work list, timeline, contact */
+.rows{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2fr) minmax(0,.9fr);gap:clamp(12px,3cqi,32px);padding-block:clamp(22px,3cqi,32px);border-bottom:1px solid var(--rule);align-items:baseline}
+.row h3{font:600 clamp(21px,2.6cqi,28px)/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;margin:0 0 8px}
+.row p{margin:0;color:var(--muted);max-width:56ch}
+.row .end{display:grid;gap:8px;justify-items:start}
+a.row{transition:background .2s}
+a.row:hover h3{color:var(--leaf)}
+
+/* Facts strip (case study) */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding-block:24px;border-bottom:1px solid var(--rule)}
+.facts dt{font:12.5px "IBM Plex Mono",monospace;color:var(--muted);margin-bottom:6px}
+.facts dd{margin:0;font-weight:600;line-height:1.35}
+.facts.nums dd{font:600 clamp(28px,4cqi,44px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* Long-form reading */
+.prose{max-width:66ch;margin-inline:auto;font-size:18px;line-height:1.72}
+.prose>*{margin-block:0}
+.prose>*+*{margin-top:1.05em}
+.prose h2{font-size:clamp(26px,3.2cqi,32px);margin-top:1.9em}
+.prose a{color:var(--leaf);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.prose strong{font-weight:600}
+.prose pre{background:var(--deep);color:#E9EFE6;box-shadow:inset 0 0 0 1px var(--rule);border-radius:12px;padding:18px 20px;overflow-x:auto;font:14px/1.6 "IBM Plex Mono",monospace}
+.prose ol.steps{list-style:none;padding:0;display:grid;gap:18px;counter-reset:s}
+.prose ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
+.prose ol.steps li::before{content:counter(s);font:600 30px/1 "Bricolage Grotesque",sans-serif;color:var(--leaf);padding-top:2px}
+.fig{margin:2.2em auto;max-width:860px}
+.fig img{width:100%;border-radius:12px;box-shadow:0 0 0 1px var(--rule),0 18px 40px -30px var(--sh-hi)}
+.fig.tall{max-width:640px}.fig.phone{max-width:420px}
+.fig figcaption{font-size:15px;line-height:1.5;color:var(--muted);margin-top:12px;max-width:60ch}
+.pair{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:24px;align-items:start;max-width:960px;margin:2.4em auto}
+.pair .fig{margin:0;max-width:none}
+.prose code{font:.84em/1 "IBM Plex Mono",monospace;background:color-mix(in srgb,var(--leaf) 12%,transparent);padding:.15em .35em;border-radius:5px;overflow-wrap:anywhere}
+.prose pre code{background:none;padding:0;font:inherit}
+.fig .zoom{display:block}
+.prose .bleed{width:min(920px,100cqi - 32px);margin-left:calc(50% - min(460px,50cqi - 16px));max-width:none}
+.pair.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo .pair{margin:0;max-width:none}.duo figure{margin:0;display:grid;gap:8px;min-width:0}.duo .mono{color:var(--ink);font-weight:500}
+/* E-Bot flow: a U shape when wide (four across, then Codex and the reply back along the bottom), a stack when narrow */
+.fd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 30px}
+.fd>li{position:relative;background:var(--panel);border-radius:12px;box-shadow:0 0 0 1px var(--rule);padding:14px 16px;display:grid;align-content:start;gap:6px;min-width:0}
+.fd>li:nth-child(5){grid-column:2/span 3;grid-row:2}.fd>li:nth-child(6){grid-column:1;grid-row:2}
+.fd>li+li::before{content:"→";position:absolute;left:-24px;top:50%;transform:translateY(-50%);color:var(--leaf);font:600 19px/1 "Bricolage Grotesque",sans-serif}
+.fd>li:nth-child(5)::before{content:"↓";left:auto;top:-29px;right:calc((100% - 60px)/6);transform:translateX(50%)}
+.fd>li:nth-child(6)::before{content:"←";left:auto;right:-25px}
+.fd b{font:600 15px/1.25 "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.fd span,.fd ol{font-size:14px;line-height:1.45;color:var(--muted)}
+.fd ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fd ol li{padding-left:16px;border-left:1px solid var(--rule)}.fd ol li:first-child{padding-left:0;border-left:0}
+.fd em{font-style:normal;font-weight:600;color:var(--ink)}
+.fd .fd-codex{box-shadow:0 0 0 1.5px var(--leaf)}
+@container (max-width:900px){.fd-fig.bleed{width:auto;margin-left:auto;max-width:560px}.fd{grid-template-columns:minmax(0,1fr)}
+  .fd>li:nth-child(n){grid-column:auto;grid-row:auto}
+  .fd>li:nth-child(n+2)::before{content:"↓";left:50%;right:auto;top:-28px;transform:translateX(-50%)}
+  .fd ol{grid-template-columns:minmax(0,1fr);gap:8px}.fd ol li:nth-child(n){padding:8px 0 0;border-left:0;border-top:1px solid var(--rule)}}
+/* AGENTS.md size chart */
+.kb,.thumb{--s1:#3F8A4C;--s2:#D9507E;--s3:#4A8BE0}
+:root[data-mode="light"] .kb,:root[data-mode="light"] .thumb{--s1:#2E6B3A;--s2:#B5476B;--s3:#2F6DB5}
+.kb-box{background:var(--panel);border-radius:12px;box-shadow:0 0 0 1px var(--rule);padding:16px 16px 8px}
+.kb-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;line-height:1.4;color:var(--ink);margin:0 0 4px 4px}
+.kb-legend i,.kb-tip i{display:inline-block;flex:none;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px}
+.kb-plot{position:relative}
+.kb svg{display:block;width:100%;height:auto;touch-action:pan-y;overflow:visible}
+.kb .kb-narrow{display:none}
+.kb-grid{stroke:var(--rule);stroke-width:1}.kb-base,.kb-tick{stroke:var(--muted);stroke-opacity:.5}
+.kb-ax{fill:var(--muted);font-family:"IBM Plex Mono",monospace}
+.kb-note{fill:var(--muted);font-family:"Bricolage Grotesque",sans-serif}
+.kb-cut{stroke:var(--muted);stroke-opacity:.5;stroke-dasharray:3 4}
+.kb-line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.kb-lab{fill:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-weight:600}.kb-val{fill:var(--muted);font-weight:400}
+.kb-cross{stroke:var(--muted);stroke-width:1}.kb-hover circle{stroke:var(--panel);stroke-width:2}.kb-hit{fill:transparent}
+.kb-tip{position:absolute;top:30px;z-index:2;pointer-events:none;background:var(--panel);color:var(--ink);border-radius:10px;box-shadow:0 0 0 1px var(--rule),0 12px 30px -16px var(--sh-hi);padding:10px 12px;font-size:13.5px;line-height:1.55;min-width:190px}
+.kb-tip span{display:block;font:12px "IBM Plex Mono",monospace;color:var(--muted);margin-bottom:2px}
+.kb-tip div{display:flex;align-items:center}.kb-tip b{margin-left:auto;padding-left:14px;font-weight:600}
+.kb-table{margin-top:14px;font-size:15px}.kb-table summary{cursor:pointer;color:var(--leaf);font-weight:600}
+.kb-table table{border-collapse:collapse;width:100%;margin-top:12px;font-size:14px;font-variant-numeric:tabular-nums}
+.kb-table th,.kb-table td{padding:7px 0 7px 14px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.kb-table th:first-child{text-align:left;padding-left:0}.kb-table thead th{color:var(--muted);font-weight:600}
+.kb-table p{color:var(--muted);font-size:14px;margin:10px 0 0}
+@container (max-width:640px){.kb .kb-wide{display:none}.kb .kb-narrow{display:block}.kb-box{padding:12px 8px 4px}}
+.prose-wrap{padding-block:clamp(40px,7cqi,80px)}
+.ahead{max-width:66ch;margin-inline:auto}
+.ahead h1{font:600 clamp(34px,5cqi,56px)/1.06 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em;margin:12px 0 0;text-wrap:balance}
+.aend{max-width:66ch;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+
+/* Blog list */
+.post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4cqi,48px);align-items:center}
+.post img{border-radius:16px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.post h3{font:600 clamp(24px,3.2cqi,36px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:10px 0 12px;text-wrap:balance}
+.post p{margin:0 0 20px;color:var(--muted)}
+.post+.post{margin-top:clamp(40px,6cqi,64px)}
+.post .thumb{border-radius:16px;aspect-ratio:3/2;width:100%;background:var(--panel);box-shadow:0 0 0 1px var(--rule);overflow:hidden}
+.thumb-svg{display:block;width:100%;height:100%}
+.fthumb rect{fill:var(--ground);stroke:var(--rule)}.fthumb .c{stroke:var(--leaf)}.fthumb text{fill:var(--ink);font:500 13px "Bricolage Grotesque",sans-serif}.fthumb path{fill:none;stroke:var(--leaf);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* About me and skills */
+.bio{max-width:62ch;font-size:18px;line-height:1.7}
+.bio p{margin:0}.bio p+p{margin-top:1em}
+.tools{columns:2;gap:32px;padding:0;margin:0;list-style:none;font-size:16px}
+.tools li{padding-block:8px;border-bottom:1px solid var(--rule);break-inside:avoid}
+
+/* Find me */
+.big{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding-block:clamp(24px,4cqi,40px);border-bottom:1px solid var(--rule)}
+.big h3{font:600 clamp(28px,4.6cqi,52px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em;margin:0 0 8px}
+.big .mono{overflow-wrap:anywhere}
+.big:hover h3{color:var(--leaf)}
+.arrow{font:400 clamp(28px,4cqi,44px)/1 "Bricolage Grotesque",sans-serif;color:var(--leaf)}
+
+/* Footer, shared */
+.foot{background:var(--deep);color:#fff;border-top:1px solid var(--rule);margin-top:clamp(48px,8cqi,96px)}
+.foot .w{padding-block:clamp(36px,5cqi,56px) 28px}
+.foot .a{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.14)}
+.foot h2{color:#fff}
+.foot .b{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;padding-top:20px;font-size:14px;color:rgba(255,255,255,.65)}
+.foot .b span:last-child{display:flex;gap:18px}
+.foot .b a:hover{color:#fff}
+
+/* Work groups: one per employer or client, with its logo */
+.grp{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding-block:clamp(40px,6cqi,64px) 18px}
+.grp:first-child{padding-top:0}
+.grp img{height:34px;width:auto}
+.grp img.wm{height:18px}
+.grp h2,.grp h3{font:600 clamp(22px,2.8cqi,30px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:0;color:var(--ink)}
+/* Experience: one block per job */
+.job{padding-block:clamp(28px,4cqi,44px);border-top:1px solid var(--rule)}
+.job .grp{padding-block:0 6px}
+.job .role{margin:0 0 10px;font-weight:600;color:var(--leaf)}
+.job .sum{margin:0 0 14px;max-width:66ch}
+.hl{margin:0 0 16px;padding:0;list-style:none;max-width:66ch;display:grid;gap:10px}
+.hl li{position:relative;padding-left:20px;color:var(--muted)}
+.hl li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--leaf)}
+.hl .tl{white-space:nowrap}
+.job .stack{margin:0}
+div.card:hover{transform:none;box-shadow:var(--edge),0 18px 40px -26px var(--sh)}
+.card .tl{display:inline-block;margin-top:14px}
+.grp .mono{margin-left:auto}
+.card .lg{height:26px;width:auto;margin-bottom:14px}
+.card .lg.pf{height:36px;margin-bottom:9px}
+
+
+.tw{overflow-x:auto}
+
+@container (max-width:720px){
+  .hero .grid,.cards,.cards.pj,.flow,.art,.row,.post,.pair,.pair.even,.ph.split .in,.shots,.flow.ik{grid-template-columns:minmax(0,1fr)}
+  .grp .mono{margin-left:0;flex-basis:100%}
+  .hero .grid{padding-top:8px}
+  .me,.ph.split .me{order:-1;justify-self:start!important;width:170px;margin-left:-14px}
+  .nl a:nth-child(2),.nl a:nth-child(3){display:none}
+  .row{gap:6px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools{columns:1}
+  .prose{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.site *{transition:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="site">
+<main id="main">
+  <div class="ph"><nav class="nav" aria-label="Main"><div class="w"><a class="logo" href="../../">Emmanuel Obot</a><span class="nl"><a href="../../#experience" data-n="experience">Experience</a><a href="../../#projects" data-n="projects">Projects</a><a href="../../platform-notes/" data-n="blog" class="on" aria-current="page">Platform Notes</a><button class="mode" type="button" hidden aria-label="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></svg></button></span></div></nav><div class="in w" style="padding-block:4px 20px"></div></div>
+  <div class="w prose-wrap">
+    <header class="ahead"><span class="mono">6 December 2026 · 7 min read</span><h1>Is Claude or Codex Cloud Really Feasible for Actual Engineering Work?</h1></header>
+    <div class="prose" style="margin-top:36px">
+<p>I’m in the middle of upgrading AmelaStock, the pharmacy ERP I’ve been building on ERPNext, from version 15 to 16, and my local machine isn’t powerful enough for it. For the last few weeks it’s been short of both memory and disk. This week one of my agents had to stop the build of the new version, because the disk would have run out before it finished.</p>
+<p>I’ve had to ask the agents more than once why we’re short of space again. Some of the answer was me. At one point I had fifteen Claude Code sessions open, and they were taking a big share of the memory on their own.</p>
+<p>The obvious fix is a better machine, but I’m not rich yet. I’m keeping the “yet” for morale. So I’ve been looking again at cloud coding agents, Codex cloud from OpenAI and Claude Code’s cloud sessions, to see if they can take the heavy work off my local machine. I tried this earlier in the year and gave up. This post is about what’s changed since, and how far I’ve got this time.</p>
+<h2>Why the upgrade makes it worse</h2>
+<p>In production the stock system runs in Docker: ERPNext on the Frappe framework, with MariaDB for the database and Redis for queues and caching. I like to test it the same way, so my local machine runs the whole thing in containers, along with copies of the live system for testing.</p>
+<p>An upgrade means running both versions side by side. The old one stays up because it matches what the shop uses, and the new one is built and tested next to it. Another project’s containers share it as well, so Docker on its own is taking up close to a hundred gigabytes.</p>
+<p>It’s got to the point where the orchestrator, the Claude session that coordinates the work, has rules about disk space. Only a few test copies at once, and the new build doesn’t start without about 40 GB free. Most days I don’t have that.</p>
+<h2>Trying the cloud before</h2>
+<p>I first tried Codex cloud in May. It had been out for about a year by then, so I wasn’t early. I wanted two environments: one for code fixes, and one that could restore a copy of the live system and test against it. The second needed Docker, and Codex cloud didn’t have it. The agent also couldn’t reach the internet while it worked, and the saved environment only lasted half a day. I noted it as something to come back to if OpenAI ever added Docker, and moved on.</p>
+<p>Over the summer I tried a couple more times. Docker was still missing, so in September I tried running the database and the other services directly, without containers. That worked for a smaller client project, whose tests all passed in the cloud. Our till app didn’t get as far. Its setup got stuck because Docker Hub limits how much you can download without logging in, and the test copy never loaded.</p>
+<p>In October I tried moving my blog bot to the cloud as well. I stopped it on the second day, before it used up any more tokens.</p>
+<h2>What’s changed since</h2>
+<p>Both products have moved on a lot, so before trying again I read through the docs.</p>
+<p><strong>Codex cloud</strong> <a href="https://openai.com/index/introducing-codex/" target="_blank" rel="noopener">launched in May 2025</a> as a research preview. Each task ran in its own container with no internet, and you got a diff or a pull request back. Now each task gets its own virtual machine. On the Pro plan it’s a mid-sized machine with a fairly small disk, though with more free space than I’ve had in weeks. You can pick a task up again for a week afterwards, preview a running web app, and connect to the machine over SSH (<a href="https://learn.chatgpt.com/docs/environments/cloud-environments" target="_blank" rel="noopener">Codex cloud environments docs</a>).</p>
+<p>Docker still isn’t mentioned in the Codex docs. The nearest thing I found was <a href="https://github.com/openai/codex/issues/59946" target="_blank" rel="noopener">an open bug report</a> from someone who got Docker started during setup, then couldn’t use it once the task began.</p>
+<p><strong>Claude Code’s cloud sessions</strong> started as <a href="https://claude.com/blog/claude-code-on-the-web" target="_blank" rel="noopener">Claude Code on the web in October 2025</a>, also a research preview, with no Docker. This year the docs added Docker and Docker Compose, then setup scripts, then caching, so if your setup finishes in about five minutes it’s saved and reused for around a week. It came out of preview in September. The machine is about the same size as Codex’s, with no bigger option (<a href="https://code.claude.com/docs/en/cloud-environments" target="_blank" rel="noopener">Claude cloud environments docs</a>). Anthropic’s answer if you need more is to run sessions on your own hardware, which is in beta for Team and Enterprise plans.</p>
+<p>So neither cloud machine is huge. The difference is that nothing else is running on them.</p>
+<h2>Trying again this week</h2>
+<p>This time I let Claude do most of the setting up. One session built the Claude cloud environment, then used computer use to click through the Codex desktop app and build that one too.</p>
+<p>The first problem was data. The cloud needs something to test against, and I’m not putting customer data on someone else’s machine. So a job on my local machine now runs every night. It copies the live database, swaps names, emails and phone numbers for fake ones, wipes secrets and blanks out salaries. A last check looks for any original value that slipped through and stops the upload if it finds one. The cleaned copy is small, and either cloud loads it in under a minute.</p>
+<p>The second problem was Docker. Since Codex still doesn’t have it, I asked whether we could set everything up without it, at least for tests. We could. Codex set up its environment from one plain request, with MariaDB, Redis and the Frappe apps running straight on the machine, at the versions the new stack uses. A new task is ready to run tests in seconds.</p>
+<p>Claude’s took around ten attempts. Some of that was ordinary setup trouble, like an old tool that couldn’t install the Python version we need. Some was the network. Even on the most open setting, a couple of GitHub download addresses were blocked, so Claude fetched those another way. The GitHub command-line tool can’t manage pull requests from inside a session either, though Claude can still push a branch and open one. And while the tools are cached, every new session spends several minutes building the app and a test site before it can do anything.</p>
+<p>Once both were working, I ran the full test suite for the new version on each, about four thousand tests. Both runs took a little under an hour. Codex passed a couple of hundred more than Claude, and neither was a clean pass. I haven’t worked out yet which failures are bugs in the app and which come from the two setups being different. But they found bugs I wanted to know about: split payments at the till being rejected, a safety check on attendance emails that wasn’t working, and some website forms that crashed.</p>
+<h2>How it fits together now</h2>
+<p>This builds on the setup from my <a href="https://emmanuel-obot.com/platform-notes/first-thoughts-on-claude-projects/" target="_blank" rel="noopener">Claude Projects post</a>. A Claude session on my local machine is the orchestrator. It doesn’t write code; it hands out jobs and checks what comes back. The new version is still built locally, by Codex workers running in the background. What’s new is that a full test run can go to the cloud, and the cloud session reports back which tests failed.</p>
+<p>Anything that touches live data stays local, including the trial upgrades and the final switch-over. Once a proof run passes, the plan is to move the heavy, repeatable work, full test runs and reviews, to the cloud.</p>
+<p>The cloud doesn’t help with usage limits, though. On both products, cloud work comes out of the same allowance as the agents running locally, and I’m already moving work from Claude to Codex because I’ve used most of my Claude allowance this week.</p>
+<h2>Docker is the bit I still want</h2>
+<p>Running everything without Docker is fine for tests, but it isn’t how production runs, and I’d like to test as close to production as I can. Codex still doesn’t have it, and it’s the feature I most want from them.</p>
+<p>Claude’s docs say Docker works. Earlier this year people on GitHub reported trouble getting it to start in Claude’s cloud, but those reports are months old, so I’m testing it myself. As I write this, a fresh Claude cloud machine is starting the database and Redis in containers. I haven’t seen how it ends.</p>
+<p>If it works, the next thing I’d like to move is the build that keeps running out of space on my machine. It needs most of the cloud machine’s disk, so it might not fit there either. I’d also like to get Claude’s app build into the cached part of its setup, so a new session starts nearly as fast as a Codex one. For now, Codex runs the tests and Claude is where I’m trying Docker.</p>
+<h2>Still deliberating</h2>
+<p>So is the cloud ready for engineering work like this? The jury’s still deliberating. We’re on step three of seven, building and testing the new version, and the final build and switch-over haven’t happened yet.</p>
+<p>So far, though, it’s looking good. When I tried in May, the cloud fell over at the first check. This week it ran our whole test suite on two different services and found bugs I’d have wanted to know about, without using any of my local disk. If it keeps going like this, I can stop planning my days around how much space is left on my machine.</p>
+    </div>
+    <div class="aend"><a class="tl" href="../../platform-notes/">← All posts</a></div>
+  </div>
+</main>
+<footer class="foot"><div class="w">
+  <div class="a"><h2>Get in touch</h2><div class="acts" style="margin:0"><a class="btn" href="https://www.linkedin.com/in/unwana-emmanuel-obot-2bab0b9a/" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="https://github.com/RobotChicken97" target="_blank" rel="noopener">GitHub</a></div></div>
+  <div class="b"><span>Emmanuel Obot · Manchester</span><span><a href="../../#experience">Experience</a><a href="../../#projects">Projects</a><a href="../../platform-notes/">Platform Notes</a><a href="../../#find-me">Find me</a></span></div>
+</div></footer>
+</div>
+<script>
+(function(){
+    var r=document.documentElement;
+    function light(){return r.getAttribute('data-mode')==='light'}
+    function sync(){[].forEach.call(document.querySelectorAll('.mode'),function(b){b.hidden=false;var t=light()?'Switch to dark mode':'Switch to light mode';b.setAttribute('aria-label',t);b.title=t})}
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mode');if(!b)return;
+      var m=light()?'dark':'light';if(m==='light')r.setAttribute('data-mode','light');else r.removeAttribute('data-mode');
+      try{localStorage.setItem('eo-mode',m)}catch(x){}sync()});
+    sync();
+  })();
+</script>
+</body>
+</html>
