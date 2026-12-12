@@ -283,16 +283,12 @@ div.card:hover{transform:none;box-shadow:var(--edge),0 18px 40px -26px var(--sh)
     <div class="prose" style="margin-top:36px">
 <p>At my last job we took turns watching the team’s support channel in Microsoft Teams. For that week you were the firefighter. We looked after quite a few services and a question or a request for a bit of ad hoc work could come in about any of them.</p>
 <p>Why is this request returning that response? Why did response times jump at a certain time? You could spend a fair bit of your week reading code, going through logs and checking the service, only to write back with an explanation and never change a line of code.</p>
-<p>Those were the questions I had in mind when I started building E-Bot in March.</p>
-<h2>I already had something that was good at this</h2>
-<p>With a bit of steering from me, the Codex agent on my laptop could often get to a sensible answer. I’d spent quite a while tuning it on just these sorts of problems.</p>
-<p>We already had a Teams bot built in n8n. I kept the bit of the workflow that received messages, which meant I didn’t have to expose E-Bot directly to begin with. I wanted to write the investigation logic in code, so I put that in a TypeScript service.</p>
+<p>I’d been tuning the Codex agent on my laptop to answer just these sorts of questions. In March I started building E-Bot. I kept the part of our existing n8n workflow that received Teams messages so I didn’t have to expose E-Bot directly. I wrote the investigation logic in TypeScript.</p>
 <h2>Testing it on old questions</h2>
-<p>Within a few days of starting work at the end of March I was trying E-Bot on old questions from the channel.</p>
 <p>The channel went back as far as my first days on the team. If I scrolled down far enough in a thread I could usually see what had fixed the problem. I scored the bot on how close it got to the cause, whether it picked the right team and what evidence it found. I also checked whether it claimed more than it could show and whether the reply sounded like something you’d send in Teams.</p>
 <h2>How a question got to it</h2>
-<p>Microsoft Graph sent a short notification when somebody posted in Teams. It came through n8n to E-Bot, which acknowledged it straight away. The service ignored duplicates and its own messages. For anything else it fetched the whole thread. A reply on its own often made very little sense.</p>
-<p>Sometimes there was a question to investigate, sometimes a reply to draft and sometimes people were just chatting. Pull request reviews came in separately through mentions on GitHub. For an investigation I split the work between a planner, an executor and a checker in Codex. The executor could read code and search old logs. A helper on the right part of the network let it check service health, pods and recent events without changing anything. The checker compared the proposed answer with the evidence.</p>
+<p>E-Bot ignored duplicates and its own messages. It fetched the whole thread because a reply on its own often made very little sense.</p>
+<p>I wanted the bot to be able to check service health, pods and recent events without changing anything in the cluster. I gave it a read-only helper on the right part of the network.</p>
   <figure class="fig fd-fig bleed">
     <ol class="fd" aria-label="How a question reached E-Bot, in six steps">
       <li><b>Teams</b><span>Someone posts in the support channel</span></li>
@@ -302,30 +298,28 @@ div.card:hover{transform:none;box-shadow:var(--edge),0 18px 40px -26px var(--sh)
       <li class="fd-codex"><b>Codex</b><ol><li><em>Planner</em> chooses what to look at</li><li><em>Executor</em> reads the code and logs, and runs read-only checks through the helper</li><li><em>Checker</em> compares the answer with the evidence</li></ol></li>
       <li><b>E-Bot service</b><span>Sends the answer as the bot, by private message to that week’s firefighter</span></li>
     </ol>
-    <figcaption>How a question reached the bot once it was hosted, as it worked after the login fix later on. Only the service sends replies.</figcaption>
+    <figcaption>After the login fix, only the service could send replies.</figcaption>
   </figure>
 <h2>The hosted copy wasn’t as good as my laptop</h2>
 <p>Once it was hosted in our cluster, it would say a question needed a human when it had the tools to answer it. Log search was “unavailable”, even though it could search the logs through a helper. It had no direct kubectl access, and took that to mean it couldn’t look at the cluster at all. And it blamed a lot of problems on the first API it had been built around, mostly because the prompts and routing still talked about that API.</p>
 <p>On my laptop I’d have told it where to look.</p>
 <p>I’d also had the code checked out, my usual logins, a Teams connector and direct access to the cluster. I wrote down what the hosted bot could use and what wouldn’t work, and told it to try the log-search helper before giving up on the logs. I left the answers to individual incidents out of that list.</p>
 <p>A colleague had built a catalogue of our services. I connected E-Bot to it over MCP so it could look up which team owned a service. I also went through the prompts and took out the assumption that every question was about that first API.</p>
-<p>The same gap showed up with images. If someone pasted a screenshot into a Teams message, the bot could sometimes describe it. If they used “Attach file”, it sometimes said it could only see the file details. At first that looked like the model’s eyesight was unreliable, until it turned out that attached images live in SharePoint and the message only holds a link to them. I made it fetch attached images as well, and tested both.</p>
+<p>The same gap showed up with images. If someone pasted a screenshot into a Teams message, the bot could sometimes describe it. If they used “Attach file”, it sometimes said it could only see the file details. Attached images live in SharePoint. The message only holds a link. I made it fetch attached images as well, and tested both.</p>
 <p>Even the right answers needed a bit of work before they were useful in Teams. Some pointed at file paths that only existed inside the bot’s container, so nobody else could open them, and those became GitHub links.</p>
 <h2>How good it got</h2>
-<p>I compared its answers with the ones my laptop agent gave, and had an AI rate each answer out of 10. I kept tuning until every answer scored at least 9. Looking back, I was tuning on the same cases the judge was scoring. I wanted a 20-case benchmark as well. I never built it.</p>
-<p>One answer I liked was about a “learn more” link for a pay-later option. It took the customer to a 404. The bot traced the link back to a config value the API read for that particular shop. The storefront rewrote the path in that value to a page that returned a 404. That gave us something specific to change, and we’d know whether it worked once the cache refreshed.</p>
-<p>I also wrote up a case where the reply sounded just as plausible and went further than the evidence allowed.</p>
+<p>I tuned E-Bot on the same cases the AI judge was scoring. I got every answer up to at least 9 out of 10, but I never built the held-out 20-case benchmark I’d wanted.</p>
+<p>A pay-later link returned 404. The bot traced the “learn more” link back to a config value the API read for that particular shop. The storefront was rewriting the path in that value.</p>
 <h2>Shadow mode, and the reply that went out under someone else’s name</h2>
 <p>At first I ran E-Bot in shadow mode. Its answers came only to me and I’d compare them with what that week’s firefighter had found doing the investigation themselves.</p>
 <p>The worst bug I found was on a question the bot got right. When it was asked to put the answer in the channel, the message appeared under an engineer’s name.</p>
-<p>The model ran with a bundle of settings and logins copied into the cluster. That bundle had been built from local config, and it had carried a personal Teams login with it. So the model could post to Teams directly, as a person.</p>
+<p>The bundle of settings and logins copied into the cluster included a personal Teams login. The model could post directly as a person.</p>
 <p>I took the login out. After that, every message to Teams went through the service, which made sure it posted as the bot, and the model couldn’t post anything itself. Its automatic answers stayed in private messages, and posting in the channel stayed off until it could be shown to post as the bot.</p>
 <h2>When it went quiet</h2>
-<p>The Graph subscriptions that tell the bot about new messages expire. When they lapsed, the bot stopped hearing about new messages, and from the outside everything looked fine. That happened in production, so I added a daily self-check and a daily job to renew them. The alerts went out through the bot itself, on purpose, so the check also tested that it could still send messages. Although if it couldn’t, that alert wasn’t going to arrive either.</p>
-<p>The health check had a similar problem. It could report that the service was fine while investigations couldn’t run at all. So the self-check also tested the model login and the helper, as well as the service.</p>
+<p>When the Graph subscriptions lapsed in production, E-Bot stopped receiving new messages and still looked healthy. I added a daily self-check and a daily renewal job. The alerts went out through the bot itself, on purpose, so the check also tested that it could still send messages. Although if it couldn’t, that alert wasn’t going to arrive either.</p>
+<p>The service could be healthy while investigations couldn’t run at all, so the self-check also tested the model login and the helper.</p>
 <h2>Where it was when I left</h2>
 <p>I left in June, about three months after the first commit. By then E-Bot was fully rolled out and running in our cluster every day. The team was using it for questions about the other services we looked after as well.</p>
-<p>I’d still have liked to give the model its own service login and run more than one copy of the bot.</p>
 <p>We still took turns being the firefighter. The difference was that by the time you came to look at a question, you could already have a private message in Teams pointing you to the bit of code or the log entry worth checking.</p>
     </div>
     <div class="aend"><a class="tl" href="../../platform-notes/">← All posts</a></div>

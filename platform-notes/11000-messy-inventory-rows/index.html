@@ -329,33 +329,27 @@ div.card:hover{transform:none;box-shadow:var(--edge),0 18px 40px -26px var(--sh)
 <p>I was in the UK trying to move years of inventory records into ERPNext. The stock was in Nigeria. I’d send a barcode and a picture to our WhatsApp group so somebody in the shop could check whether I’d found the right pack.</p>
 <p>Take <strong>LOXAGYL 200MG</strong>. That was the entire item name in our old stock export. The 200 told me the strength. Suppose I found a listing for Loxagyl tablets online and the strength matched. How would I know whether we had the same number of tablets in a pack?</p>
 <p>There were over 11,000 rows in that export and, to be fair, I’d have started abbreviating Metronidazole fairly early on myself.</p>
-<p>I was new to ERPNext. I’d spent quite a bit of time reading up on the <a href="https://docs.frappe.io/erpnext/item" target="_blank" rel="noopener">Item master</a> and, since I’d decided to use Webshop as well, the <a href="https://docs.frappe.io/erpnext/website_item" target="_blank" rel="noopener">Website Item</a>. By then I had a fair idea where to put a product description and an image. I was having considerably more trouble getting hold of either.</p>
 <h2>What I thought I could trust</h2>
 <p>I’d copy a barcode out of the spreadsheet, try <a href="https://www.barcodelookup.com/" target="_blank" rel="noopener">Barcode Lookup</a> or <a href="https://www.ean-search.org/" target="_blank" rel="noopener">EAN Search</a>, then try the old name if I got nowhere. By the time I’d opened a few listings and compared the pictures, I could easily have spent half an hour on one product.</p>
-<p>I thought AI could save me some of that time. I put together a Python script that took a barcode and pulled up the old record. The model could then use the old name and what it found online to suggest values for the ERPNext fields. I’d go through them and make corrections.</p>
-<p>The prices were the easy bit, or so I thought. I’d put the old data into a small SQLite database. Getting the buying and selling prices out took this much SQL.</p>
-<pre><code>SELECT cost_price, selling_price
-FROM products
-WHERE barcode = ?</code></pre>
-<p>I’d been suspicious of the names and barcodes all along. It took me a while to discover that some of the prices were wrong too. The query would give me the same price every time, however wrong it was.</p>
+<p>I thought AI could save me some of that time. I put together a Python script that took a barcode and pulled up the old record. The model could then use the old name and what it found online to suggest values for the <a href="https://docs.frappe.io/erpnext/item" target="_blank" rel="noopener">Item master</a> and <a href="https://docs.frappe.io/erpnext/website_item" target="_blank" rel="noopener">Website Item</a> fields in ERPNext. I’d go through them and make corrections.</p>
+<p>I looked up the old buying and selling prices by barcode in SQLite. The lookup was deterministic. Some of the old prices were wrong.</p>
 <p>Even when the proposed description read well, I still had to do the Google and WhatsApp bit. Somebody would go and find the product and send back a photograph.</p>
   <figure class="intake-figure" id="shelf" aria-labelledby="shelf-title">
   <a class="shot" href="../../assets/article/figure-1-whatsapp-anonymized.webp"><div class="label"><span>Figure 1</span><strong id="shelf-title">The reply from the shop</strong><span class="full">Full size</span></div>
   <span class="photo"><img loading="lazy" decoding="async" width="1400" height="1243" src="../../assets/article/figure-1-whatsapp-anonymized.webp" alt="Anonymised WhatsApp conversation with photographs of a product on the shop shelf."></span></a>
-  <figcaption>The useful picture was the one that came back. I could compare the packaging on our shelf with the listing I’d found.</figcaption>
+  <figcaption>The useful picture was the one that came back.</figcaption>
   </figure>
-<p>We got down to roughly 20 minutes a product. There were stretches early on when I could take maybe two rows out of ten and use them without investigating further. That was how often the whole exercise gave me something ready to use. I couldn’t tell you how accurate the model was from that.</p>
+<p>We got down to roughly 20 minutes a product. There were stretches early on when I could take maybe two rows out of ten and use them without investigating further. I couldn’t tell you how accurate the model was from that.</p>
 <h2>I was still in the middle</h2>
 <p>There was another use for the photos. We’d managed quite happily without product images in the old system, but I wanted them for the website. I tried giving ChatGPT a photo from the shop to straighten up the pack, improve the lighting and clean up the background.</p>
 <p>I liked <a href="../../assets/article/figure-2-ai-retouching.webp" target="_blank" rel="noopener">the result alongside the original photo</a>. I was paying separately for image generation at the time and liked the idea rather less when I worked out what it would cost for thousands of products. Later I could do it in Codex on a subscription I was already paying for.</p>
 <p>That still left me asking somebody to find a pack, waiting for the pictures and moving them on to the next step myself. And to get those pictures, I’d started by looking for one.</p>
 <p>What if the person holding the pack could start the record?</p>
-<p>That’s what I built Product Intake for. On <a href="../../assets/article/figure-3-capture-flow.webp" target="_blank" rel="noopener">the capture page</a> the person in the shop takes a photo of the front so we can see which variant it is, then one of the back with the barcode legible. They submit both and move on to the next product. ERPNext now has a Product Image Intake record with the two photos attached.</p>
+<p>That’s what I built Product Intake for. On <a href="../../assets/article/figure-3-capture-flow.webp" target="_blank" rel="noopener">the capture page</a> the person in the shop takes a photo of the front so we can see which variant it is, then one of the back with the barcode legible. Submitting the photos creates a Product Image Intake record in ERPNext.</p>
 <p>I deliberately left prices, categories and descriptions off the page. I’d have been asking somebody to do all that data entry on a phone, standing in the shop.</p>
 <h2>A barcode I was sure we’d got wrong</h2>
 <p>We’d come across two packs that looked different enough for me to think they were different products. They had the same barcode. I assumed we’d made a mistake in the old data, but there it was on both packs.</p>
 <p>That’s why I want the photos in front of me even when the lookup works.</p>
-<p><strong>Validate & Draft</strong> uses the photos, looks up the barcode from the pack in SQLite and brings in web research where it’s needed. AI helps put together a proposal. In <strong>Draft Review</strong> I can change the name, pack size, prices and description before I approve anything.</p>
   <figure class="intake-figure" id="flow" aria-labelledby="flow-title">
   <div class="label"><span>Figure 2</span><strong id="flow-title">What reaches the reviewer</strong></div>
   <div class="map" role="group" aria-label="How the photos and proposed fields reach the reviewer">
@@ -386,14 +380,13 @@ WHERE barcode = ?</code></pre>
     <strong>3. Completed</strong>
     <small>Code writes the approved catalogue details to ERPNext</small>
   </div>
-  <figcaption>The reviewer gets the original photos as well as the editable draft. The full-size screens show <a href="../../assets/article/figure-4-submission.webp">submission</a>, <a href="../../assets/article/figure-5-draft-review.webp">draft review</a> and <a href="../../assets/article/figure-6-completed.webp">completion</a> on different intake records.</figcaption>
+  <figcaption>The full-size screens show <a href="../../assets/article/figure-4-submission.webp">submission</a>, <a href="../../assets/article/figure-5-draft-review.webp">draft review</a> and <a href="../../assets/article/figure-6-completed.webp">completion</a> on different intake records.</figcaption>
   </figure>
-<p>I check the strength and pack size against the photos, look at the barcode and see whether the prices make sense. I check the description against the photo too. You can write a perfectly good description of somebody else’s pack.</p>
-<p>Only after a person approves the draft does the code write the catalogue details to ERPNext. The workflow also generates a WebP image for the website. We keep both original photos untouched on the intake.</p>
+<p>I check the strength, pack size and description against the photos, look at the barcode and see whether the prices make sense. You can write a perfectly good description of somebody else’s pack.</p>
   <figure class="intake-figure" id="completed" aria-labelledby="completed-title">
   <a class="shot" href="../../assets/article/figure-6-completed.webp"><div class="label"><span>Figure 3</span><strong id="completed-title">The completed intake</strong><span class="full">Full size</span></div>
   <span class="photo"><img loading="lazy" decoding="async" width="1400" height="1178" src="../../assets/article/figure-6-completed.webp" alt="Completed Product Image Intake showing the original front and back photos beside the generated catalogue image."></span></a>
-  <figcaption>If I need to check a detail later, I can go back to the front and back of the pack, even though the catalogue image was generated.</figcaption>
+  <figcaption>The original front and back photos alongside the WebP generated for the catalogue.</figcaption>
   </figure>
 <h2>What I’d try next</h2>
 <p>When I first wrote about this in September, we’d put roughly 3,500 products through intake. That was about 95% of the stock we’d decided to carry forward. Loxagyl was one of them. The new entry said 100 tablets, which was the bit I couldn’t get from the spreadsheet.</p>
